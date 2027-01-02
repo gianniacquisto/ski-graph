@@ -394,7 +394,7 @@ if __name__ == "__main__":
         js = langs.built(l, source, NAME)
         (DOCS / "lang" / f"{l}.js").write_text(js)
         spoken[l] = [langs.name(l), version(js)]
-    page = langs.prepare(source).replace("/*TONGUES*/{}", pack(spoken)).replace("{{NAME}}", NAME).replace("{{COFFEE}}", html.escape(COFFEE)).replace("{{HOST}}", urlsplit(SITE).hostname).replace("/*NIGHT*/", (APP / "static" / "night.js").read_text()).replace("<!--SHARE-->", share(world["pins"])).replace("<!--AREAS-->", areas(data)).replace("/*DATA*/null", blob)
+    page = langs.prepare(source).replace("/*TONGUES*/{}", pack(spoken)).replace("{{NAME}}", NAME).replace("{{COFFEE}}", html.escape(COFFEE)).replace("{{HOST}}", urlsplit(SITE).hostname).replace("/*NIGHT*/", (APP / "static" / "night.js").read_text()).replace("<!--SHARE-->", share(world["pins"])).replace("<!--COUNT-->", pages.COUNTER).replace("<!--AREAS-->", areas(data)).replace("/*DATA*/null", blob)
     (DOCS / "index.html").write_text(page)
     publish([u for made in (pages, parts, ranks) for u in made.write(DOCS, SITE, NAME, data, read)])
     fixes.write(DOCS, NAME)

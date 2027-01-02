@@ -6,7 +6,7 @@ import html, json, re, shutil
 from urllib.parse import urlsplit
 from .build import dist, inside, length, load, project
 from .fetch import DATA, extent
-from .pages import slug
+from .pages import COUNTER, slug
 from .resorts import RESORTS
 from .terrain import Terrain
 
@@ -113,7 +113,8 @@ def page(up, brand, title, body):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="{up}icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{up}page.css">
-<script src="{up}night.js"></script></head>
+<script src="{up}night.js"></script>
+{COUNTER}</head>
 <body><header><a class="name" href="{up}">{html.escape(brand)}</a></header>
 <main>
 {body}

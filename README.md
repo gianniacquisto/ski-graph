@@ -35,7 +35,7 @@ It covers the largest areas of the Alps and the Pyrenees, and others from Scotla
 
 Each ski area is a directed graph: junctions are nodes, and pistes and lifts are one-way edges weighted by time. Python and [networkx](https://networkx.org) build the graphs from OpenStreetMap and work out the slow answers ahead of time. The rest, such as routes, is computed in the browser.
 
-The result is a static site in `docs/`, served by GitHub Pages. There is no server, database or API key: the browser asks for the openings and the weather itself, and a scheduled GitHub job fetches the snow forecast for everyone. The app is plain JavaScript without a framework. [ARCHITECTURE.md](ARCHITECTURE.md) explains how the parts fit together.
+The result is a static site in `docs/`, served by GitHub Pages. There is no server, database or API key: the browser asks for the openings and the weather itself, and a scheduled GitHub job fetches the snow forecast for everyone. Visits are counted with [GoatCounter](https://www.goatcounter.com), without cookies. The app is plain JavaScript without a framework. [ARCHITECTURE.md](ARCHITECTURE.md) explains how the parts fit together.
 
 ## Run it yourself
 
