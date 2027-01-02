@@ -285,6 +285,10 @@ The map is one address, so search engines see one page. `skigraph/pages.py` ther
 
 The privacy note is two more of these pages, `docs/en/privacy/` and `docs/fr/confidentialite/`, linked from every page and from the settings of the app. Other languages link to the English one.
 
+### Visit counts
+
+[GoatCounter](https://www.goatcounter.com) counts visits to every page, without cookies and without following anyone. In the map it also counts each ski area opened, once a visit, as `/map/<area>`. It shows totals: pages and areas, where visitors came from, their browser, system, language, screen width and country. It does not count which other features are used. Opens without a connection are not counted, and blockers of trackers hide some visits. Adding `#toggle-goatcounter` to an address and reloading it stops counting in that browser, and again turns it back on. The privacy note says what is sent.
+
 Two more kinds of page are made the same way, and a test checks both:
 
 - **Rankings** (`skigraph/ranks.py`, at `docs/fr/classements/`, `docs/en/rankings/` and the same in the other languages): the largest and highest areas, the biggest drops, the longest descents, the steepest pistes and the most easy skiing, each for Europe and a few countries. All are measured on our own data, and each page says how. Runs mapped across a cliff are left out (`JUMP` in `pages.py`).

@@ -159,6 +159,10 @@ The plain pages are made in Python, where `t(English, French, x=…)` does the s
 
 **Kept on the device.** Text size, piste colours, units (`ski-units`), language, colours, ski or snowboard (`ski-board`), avoiding drag lifts (`ski-drags`), using closed pistes and lifts in directions (`ski-shut`), hiding the simulated skiers (`ski-crowd`), whether location is on and that the device has been here before (`ski-met`), how many hints are over (`ski-hint`) are in `localStorage`. So are the choices, score and days in a row of the daily dahu (`ski-daily`), and the favourites (`ski-favourites`, a list): an area by its key, a route by its area and name, because its place in the list can change when the map data is updated. Touring routes that share a name are told apart by start and length (`sameRoute()`). So are where the visitor sleeps and when the lifts close, by area (`ski-home`), and whether directions are silent (`ski-hush`). The visitor's position stays in the page, apart from the link made by `sendMe()`; a friend's position (`pal`) is never stored. The last weather forecasts (`ski-weather`) are kept there too. The page itself makes three kinds of outside request: today's openings (LiftRadar), the weather (Open-Meteo, which is sent the area's position, never the visitor's) and the coming snow (a file at GitHub, the same for everybody). Without a saved area there is no service worker, so the app needs a connection. The privacy note (`privacy()` in `pages.py`) tells visitors all this in both languages: a change to what is kept or contacted changes the note and its date (`REVISED`) too.
 
+## Counting visits
+
+[GoatCounter](https://www.goatcounter.com)'s script, from `gc.zgo.at`, is on every page: `COUNTER` in `pages.py`, which the export also puts into the app and the fix pages. The script counts the visit itself. `tally()` in the template adds `/map/<area>` for each area opened, once per page load. Nothing after `#` is ever sent, and it must stay so, as a sent position is there. GoatCounter skips `localhost` and files. What it collects is in the privacy note, so a change to one changes the other.
+
 ## Checks
 
 `python -m pytest` builds every area from `data/` and also needs Node. The code between `/* Graph */` and `/* Questions */` in the template is cut out and run in Node, and its routes and closures are compared with networkx. That code must therefore stay free of anything that needs a browser, and those two comments must stay. Other tests check the files in `docs/`.
@@ -229,6 +233,7 @@ The name is `NAME` and the public address `SITE` in `skigraph/export.py`. They f
 | The note link on a tapped piste or lift | `osmNote()` in the template |
 | The lists for mappers | `skigraph/fixes.py`: `FIXES` for the areas, the rules and the texts |
 | The privacy note, or its contact | `privacy()` and `CONTACT` in `skigraph/pages.py` |
+| Counting visits | `COUNTER` in `skigraph/pages.py`, `tally()` in the template |
 | The name or address of the site | `NAME` and `SITE` in `skigraph/export.py` |
 | The Buy Me a Coffee button | `COFFEE` in `skigraph/export.py` for its address, `coffee()` in the template for its looks, `posterCard()` for the one under a poster |
 | Anything in `docs/` | not by hand: export overwrites it, and `bench/pictures.js` the pictures |

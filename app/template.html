@@ -2,6 +2,8 @@
 <html lang="fr"><head><meta charset="utf-8">
 <title>{{NAME}} : plan des pistes, ski de rando et randonnée</title>
 <!--SHARE-->
+<script>window.goatcounter={title:'{{NAME}}'}</script>
+<!--COUNT-->
 <meta name="claude:search" content="Interactive 3D relief maps of ski resorts as directed graphs. Pick a resort on a map of Europe, then ask questions: fastest route, what each level can ski, where you could get stuck, a day plan, lift closures. White snow relief with green, blue, red and black pistes. In English and French.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" id="skin" content="#ffd200">
@@ -2756,6 +2758,9 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.key)ask
 /* Paths of one area, loaded the first time its summer map opens */
 const TRAILS={};self.skiTrails=(k,d)=>{const w=SLOPES[k],lifts=w.edges.filter(e=>e.t==='lift'&&e.drop<0).map(e=>({...e,u:-1,v:-1}));d=unpack(d,w);d.edges.push(...lifts);TRAILS[k]=d};
 function fetchTrails(k){if(!ALL.resorts[k].summer){S.failed=2;return}script(`summer/${k}.js?${ALL.resorts[k].summer.v}`,()=>{if(S.key!==k||!S.summer)return;if(TRAILS[k])open(k,{},1);else{S.failed=1;panel()}})}
+/* Visits: count.js, in the head, counts the visit itself. This adds each area opened, once a visit, by its key alone and never the address, which can hold a position */
+const TALLIED=new Set;
+function tally(k){if(TALLIED.has(k))return;TALLIED.add(k);const go=()=>self.goatcounter.count({path:'/map/'+k,title:ALL.resorts[k].name});self.goatcounter?.count?go():$('gc')?.addEventListener('load',go,{once:true})}
 /* Offline: a saved area opens without a connection. Its data files, this page and the fonts go in a cache that sw.js answers from; neither exists until something is saved.
    The saved page and the saved data always belong together: a newer page is only kept once the data it asks for is. */
 const CACHE='dahu-offline',ROOT=new URL('./',location.origin+location.pathname).href,CAN=self.isSecureContext&&/^http/.test(location.protocol)&&'serviceWorker'in navigator&&'caches'in self&&!self.claude;
@@ -2830,6 +2835,7 @@ function open(key,keep,still){
   if(key&&!SLOPES[key])return fetchWinter(key,keep);if(key&&flight&&!flight.done){flight.keep=keep;return}
   flight=null;const again=still&&!!seam,leaves=again?null:crossing(key);if(leaves&&key&&kept1?.key===key&&kept1.hash===location.hash){keep={...kept1.S,...keep};kept1=null}if(key)from2=S.key?from2:S.all===2||S.all==null&&phone()?2:0;
   busy(null);stop();if(trip)$('trip').close();next='a';const on=still&&TURN;TURN=null;const at=read(),summer=at.summer&&at.all!==1,q=at.q&&(at.q==='weather'||(home(at.q)==='hike')===!!summer)&&(at.q!=='touring'||SLOPES[key]?.tours?.length)?at.q:opens(key,summer);if(key&&at.peak&&q==='steep')wish={k:key,q,top:{q,peak:1,n:+at.peak}};stepped=0;S={key,summer,q,grade:S.grade||3,back:S.back??1,n:2,trail:null,touring:SLOPES[key]?.tours?.length===1?0:null,also:[],eat:null,group:S.group||0,lv:S.lv,skip:S.skip,closed:[],reopened:[],meet:0,easy:0,steep:0,peak:S.peak,by:at.by,land:at.land,range:at.range,hours:summer?6:4,...keep,all:!key&&read().all};
+  if(key)tally(key);
   if(key&&summer){useTrails(TRAILS[key]||{...SLOPES[key],nodes:[],edges:[],marks:[]});if(TRAILS[key]){if(S.a==null)[S.a,S.b]=firstWalk()}else fetchTrails(key)}
   else if(key){use(SLOPES[key]);askLive();S.a??=D.demo[0];S.b??=D.demo[1];S.step??=D.tour.length}
   if(!still)held=GPS.follow=0; /* the panel would redraw a map that was moved by hand before the new one is laid out */

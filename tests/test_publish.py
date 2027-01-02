@@ -4,7 +4,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from skigraph.copernicus import AREAS as COPERNICUS
 from skigraph.export import APP, COFFEE, SITE, read, read_back, version
-from skigraph.pages import FOLD, JUMP, LANGS, PRIVACY, RANKING, RANKS, TOP, TOURING, TOURS, lifts, pistes, say, slug
+from skigraph.pages import COUNTER, FOLD, JUMP, LANGS, PRIVACY, RANKING, RANKS, TOP, TOURING, TOURS, lifts, pistes, say, slug
 from skigraph.parts import PARTS, journeys, split
 from skigraph.ranks import gathered, topics
 from skigraph.resorts import RESORTS
@@ -102,7 +102,8 @@ def test_the_privacy_note_is_linked_and_names_every_service_the_app_asks():
         assert at in PAGES and f"'{at}'" in PAGE
         asked = {urlsplit(u).hostname for u in re.findall(r"(?:fetch\(|askSky=.*?=>)'(https://[^']+)'", PAGE)}
         assert asked == {"liftradar.eu", "api.open-meteo.com"}  # another one belongs in the note too
-        assert "https://liftradar.eu/" in PAGES[at] and "https://open-meteo.com/" in PAGES[at]
+        assert "https://liftradar.eu/" in PAGES[at] and "https://open-meteo.com/" in PAGES[at] and "https://www.goatcounter.com/" in PAGES[at]
+    assert all(COUNTER in t for t in (PAGE, *PAGES.values()))
 
 
 FEW = {"pamporovo": 11, "spindl": 9, "poiana": 7}  # areas with fewer named pistes than any other
